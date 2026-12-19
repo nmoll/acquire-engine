@@ -4,10 +4,17 @@ import { PlayerAction } from "../../../model/player-action";
 import { playAndRecordActions } from "../../../test/helpers";
 
 /**
- * This tests that a player with all unplayable (starter tiles that can't be played) should
- * be presented with an action to continue without placing a tile.
+ * A recorded game that ended in the "all tiles would form an eighth
+ * corporation" deadlock: when recorded, the deadlocked player was offered
+ * no action at all and the game stalled.
  *
- * NOTE: this is currently not implemented
+ * Skipping tile placement is now implemented — the player is offered the
+ * remaining turn actions (see ChooseTileStrategy and
+ * available-actions-state-engine.spec.ts) — so the final snapshot now
+ * includes [End Turn].
+ *
+ * The recording was made when the default rack size was 5, so the game
+ * instance pins tileRackSize: 5.
  */
 it("Game Play", () => {
   playAndRecordActions(game.gameInstance, game.actions);
@@ -23,6 +30,8 @@ export const game: {
     playerIds: ["9186_Justin", "5031_Nate"],
     hostId: "9186_Justin",
     state: "started",
+    // Recording made when the default rack size was 5
+    tileRackSize: 5,
   },
   actions: [
     {

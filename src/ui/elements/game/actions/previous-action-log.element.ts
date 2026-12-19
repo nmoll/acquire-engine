@@ -12,6 +12,7 @@ import {
   isShareTradedResult,
   isSharesPurchasedResult,
   isTilePlacedResult,
+  isTurnEndedResult,
 } from "../../../../model/player-action-result";
 import { createConfirmEvent } from "../../../events/confirm-event";
 import "../player-shares.element";
@@ -244,7 +245,16 @@ export class PreviousActionLogElement extends LitElement {
         this.renderShares(hotel as HotelChainType, shares)
       )}`;
     },
-    "Turn Ended": () => null,
+    "Turn Ended": (results) => {
+      // A turn that ended without any other action was a skipped
+      // tile placement (the player had no playable tiles).
+      const result = results.find(isTurnEndedResult);
+      if (!result || results.length > 1) {
+        return null;
+      }
+
+      return html`could not place a tile`;
+    },
     "Game Ended": (results) => {
       const result = results.find(isGameEndedResult);
       if (!result) {

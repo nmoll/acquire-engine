@@ -1901,5 +1901,5 @@ exports[`Game Play > (112) Player 5031_Nate ends turn 1`] = `
 P9186_Justin | $100 | [8E] [12D] [9H] [8I] [9F] | A:4 C:4 F:3 I:1 L:3 T:6 W:2
 P5031_Nate | $200 | [9B] [3G] [1I] [7H] [2H] | A:2 C:6 F:1 I:3 T:2 W:3
 
-P9186_Justin [Choose Tile:  (unavailable: [8E] [12D] [9H] [8I] [9F])]
+P9186_Justin [Choose Tile:  (unavailable: [8E] [12D] [9H] [8I] [9F])] [End Turn]
 `;

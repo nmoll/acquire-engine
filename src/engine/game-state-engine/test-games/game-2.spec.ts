@@ -13,6 +13,8 @@ const gameInstance: IAcquireGameInstance = {
   playerIds: ["1", "2"],
   hostId: "1",
   state: "started",
+  // Recording made when the default rack size was 5
+  tileRackSize: 5,
 };
 
 const actions: PlayerAction[] = [

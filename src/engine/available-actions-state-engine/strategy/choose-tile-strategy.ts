@@ -16,8 +16,12 @@ export class ChooseTileStrategy implements AvailableActionStrategy {
     this.hotelManager = new HotelManager(this.context.boardState);
   }
 
+  /**
+   * A player who has no playable tiles skips tile placement for the turn.
+   * In that case, this action must not block the other turn actions.
+   */
   public isRequired() {
-    return true;
+    return this.getAvailableAndUnavailableTiles().available.length > 0;
   }
 
   public getAvailableActions(): AvailableAction[] {
@@ -37,7 +41,7 @@ export class ChooseTileStrategy implements AvailableActionStrategy {
     const available: number[] = [];
     const unavailable: number[] = [];
 
-    const tiles = this.context.tileState[this.context.currentPlayerId];
+    const tiles = this.context.tileState[this.context.currentPlayerId] ?? [];
 
     tiles.forEach((tile) => {
       if (this.isTilePlayable(tile)) {

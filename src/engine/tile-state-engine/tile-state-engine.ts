@@ -6,14 +6,16 @@ import { HotelManager } from "../../model/hotel-manager";
 import { PlayerAction } from "../../model/player-action";
 import { PlayerActionResult } from "../../model/player-action-result";
 import { ITileState } from "../../model/tile-state";
+import { ActionUtils } from "../../utils/action-utils";
 import { TileUtils } from "../../utils/tile-utils";
 
 const getInitialState = (gameInstance: IAcquireGameInstance): ITileState => {
   const tileBag = TileUtils.getSortedBag(gameInstance.randomSeed);
+  const rackSize = gameInstance.tileRackSize ?? GameConfig.tile.rackSize;
 
   return gameInstance.playerIds.reduce<ITileState>(
     (res, playerId) =>
-      addPlayerTiles(GameConfig.tile.rackSize, playerId, tileBag, res, []),
+      addPlayerTiles(rackSize, playerId, tileBag, res, []),
     {}
   );
 };
@@ -43,13 +45,26 @@ export const computeState = (
       }
     }
 
-    tileState = addPlayerTile(playerId, tileBag, tileState, actions);
+    // A player who could not place a tile this turn does not draw a
+    // replacement tile.
+    if (hasPlacedTileThisTurn(gameLog, playerId)) {
+      tileState = addPlayerTile(playerId, tileBag, tileState, actions);
+    }
 
     return tileState;
   } else {
     return tileState;
   }
 };
+
+const hasPlacedTileThisTurn = (
+  gameLog: ActionLog[],
+  playerId: string
+): boolean =>
+  ActionUtils.getCurrentTurn(gameLog).some(
+    (log) =>
+      log.action.type === "PlaceTile" && log.action.playerId === playerId
+  );
 
 const addPlayerTile = (
   playerId: string,

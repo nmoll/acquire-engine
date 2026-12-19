@@ -2697,8 +2697,8 @@ exports[`Game Play > (159) Player 3658_Nate ends game 1`] = `
  - - - C C - C C C C C -
  0 - - - C C C - C - C -
 
-P3658_Nate | $51300 | [1B] [6A] [5B] [4B] | 
-P5975_Joe | $42500 | [2I] [1D] [3I] [4I] [12I] | 
+P3658_Nate | $51300 | [1B] [6A] [5B] [4B] | C:3 F:9
+P5975_Joe | $42500 | [2I] [1D] [3I] [4I] [12I] | C:8 F:3
 
 P3658_Nate 
 

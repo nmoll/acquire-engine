@@ -37,8 +37,8 @@ describe(AcquireGamePlayersElement.name, () => {
       el.isOpen = true;
 
       expect(await harness.getPlayerHoldings()).toEqual([
-        ["Player 1", "$6000", ["4", "0", "0", "0", "0", "0", "0"]],
-        ["Player 2", "$6000", ["2", "0", "0", "0", "1", "0", "0"]],
+        ["Player 1", "$6000", ["0", "0", "4", "0", "0", "0", "0"]],
+        ["Player 2", "$6000", ["1", "0", "2", "0", "0", "0", "0"]],
         ["Player 3", "$6000", ["0", "0", "0", "0", "0", "0", "0"]],
       ]);
     });
@@ -67,8 +67,8 @@ describe(AcquireGamePlayersElement.name, () => {
       el.isOpen = false;
 
       expect(await harness.getPlayerHoldings()).toEqual([
-        ["Player 2", "$6000", ["2", "0", "0", "0", "1", "0", "0"]],
-        ["", "", ["19", "25", "25", "25", "24", "25", "25"]],
+        ["Player 2", "$6000", ["1", "0", "2", "0", "0", "0", "0"]],
+        ["", "", ["24", "25", "19", "25", "25", "25", "25"]],
       ]);
     });
 
@@ -95,8 +95,8 @@ describe(AcquireGamePlayersElement.name, () => {
       el.isGameOver = true;
 
       expect(await harness.getPlayerHoldings()).toEqual([
-        ["Player 1", "$6000", ["4", "0", "0", "0", "0", "0", "0"]],
-        ["Player 2", "$6000", ["2", "0", "0", "0", "1", "0", "0"]],
+        ["Player 1", "$6000", ["0", "0", "4", "0", "0", "0", "0"]],
+        ["Player 2", "$6000", ["1", "0", "2", "0", "0", "0", "0"]],
         ["Player 3", "$6000", ["0", "0", "0", "0", "0", "0", "0"]],
       ]);
     });

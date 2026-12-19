@@ -15,6 +15,8 @@ describe("GameStateEngine", () => {
     const gameInstance: IAcquireGameInstance = createGameInstance({
       randomSeed: 1,
       playerIds: ["1", "2", "3", "4"],
+      // Expectations were written when the default rack size was 5
+      tileRackSize: 5,
     });
     const actions: PlayerAction[] = [];
 
@@ -75,6 +77,8 @@ describe("GameStateEngine", () => {
     const gameInstance: IAcquireGameInstance = createGameInstance({
       randomSeed: 1,
       playerIds: ["1", "2", "3", "4"],
+      // Expectations were written when the default rack size was 5
+      tileRackSize: 5,
     });
     const actions: PlayerAction[] = [
       PlayerActionType.PlaceTile("1", tile("5G")),
@@ -162,6 +166,7 @@ describe("GameStateEngine", () => {
           unavailable: [],
         }),
       ],
+      actionResult: PlayerActionResult.TurnEnded("1"),
       previousActions: [
         PlayerActionResult.TilePlaced("3", tile("10H")),
         PlayerActionResult.SharesPurchased("3", "American"),

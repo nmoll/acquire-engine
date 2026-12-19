@@ -17,6 +17,8 @@ const game: {
     playerIds: ["3658_Nate", "5975_Joe"],
     hostId: "3658_Nate",
     state: "started",
+    // Recording made when the default rack size was 5
+    tileRackSize: 5,
   },
   actions: [
     {

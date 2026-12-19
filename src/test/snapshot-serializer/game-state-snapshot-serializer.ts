@@ -17,7 +17,10 @@ const print = (state: any): string => {
   playerIds.forEach((playerId) => {
     const cash = `$${state.cashState[playerId]}`;
     const tiles = state.tileState[playerId].map(formatTile).join(" ");
+    // Sort entries so snapshots do not depend on the iteration order of
+    // the shares state (which is keyed in ALL_HOTELS order).
     const shares = Object.entries(state.sharesState[playerId])
+      .sort(([a], [b]) => a.localeCompare(b))
       .filter(([, count]) => count > 0)
       .map(([chain, count]) => `${chain.substring(0, 1)}:${count}`)
       .join(" ");

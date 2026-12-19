@@ -6977,9 +6977,9 @@ exports[`Game Play > (388) Player 4927_Jake ends game 1`] = `
  T T - C - W - I I I I I
  T - C C - W W - I - - -
 
-P2117_Lance | $55350 | [10E] [11I] [1A] [10G] [4C] [5F] | 
-P4927_Jake | $56300 | [10I] [12E] [12D] [8I] [10D] | 
-P9712_Nate | $45850 | [5I] [5H] [7F] [9A] [1G] [3E] | 
+P2117_Lance | $55350 | [10E] [11I] [1A] [10G] [4C] [5F] | C:11 I:9 L:2 T:14
+P4927_Jake | $56300 | [10I] [12E] [12D] [8I] [10D] | C:9 I:7 L:8 T:2 W:12
+P9712_Nate | $45850 | [5I] [5H] [7F] [9A] [1G] [3E] | I:9 L:3 T:9 W:9
 
 P4927_Jake 
 

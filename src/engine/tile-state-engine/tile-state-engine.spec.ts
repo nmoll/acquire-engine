@@ -1,11 +1,22 @@
 import { it, describe, expect, beforeEach } from "vitest";
 import { GameConfig } from "../../game-config";
 import { IAcquireGameInstance } from "../../model/acquire-game-instance";
+import { ActionLog } from "../../model/action-log";
 import { PlayerActionResult } from "../../model/player-action-result";
+import { PlayerActionType } from "../../model/player-action";
 import { ITileState } from "../../model/tile-state";
+import { BoardStateFactory } from "../../test/factory/board-state.factory";
 import { createGameInstance } from "../../test/factory/game-instance.factory";
+import { createGameState } from "../../test/factory/game-state.factory";
 import { ArrayUtils } from "../../utils/array-utils";
 import { TileStateEngine } from "./tile-state-engine";
+
+const createTurnLog = (log: {
+  action: ActionLog["action"];
+  actionResult: ActionLog["actionResult"];
+}): ActionLog[] => [
+  { state: createGameState({}), ...log },
+];
 
 describe("TileStateEngine", () => {
   let gameInstance: IAcquireGameInstance;
@@ -74,6 +85,28 @@ describe("TileStateEngine", () => {
 
   it("should give player next tile when turn ends", () => {
     const initialState = TileStateEngine.getInitialState(gameInstance);
+    const stateAfterTilePlaced: ITileState = {
+      ...initialState,
+      1: initialState[1].slice(1), // player 1 placed tile 11 (their first tile)
+    };
+    const actionResult = PlayerActionResult.TurnEnded("1");
+
+    const resultState = TileStateEngine.computeState(
+      gameInstance,
+      actionResult,
+      stateAfterTilePlaced,
+      [],
+      createTurnLog({
+        action: PlayerActionType.PlaceTile("1", 11),
+        actionResult: PlayerActionResult.TilePlaced("1", 11),
+      })
+    );
+
+    expect(resultState[1]).toEqual([7, 63, 76, 46, 107, 97]);
+  });
+
+  it("should not draw a tile when the turn ends without placing a tile", () => {
+    const initialState = TileStateEngine.getInitialState(gameInstance);
     const actionResult = PlayerActionResult.TurnEnded("1");
 
     const resultState = TileStateEngine.computeState(
@@ -84,7 +117,35 @@ describe("TileStateEngine", () => {
       []
     );
 
-    expect(resultState[1]).toEqual([11, 7, 63, 76, 46, 30]);
+    expect(resultState).toEqual(initialState);
+  });
+
+  it("should swap dead tiles even when no tile was placed this turn", () => {
+    const boardState = BoardStateFactory.createBoardState(`
+      A A A A A A A A A A A 0
+      C C C C C C C C C C C C
+      - - - - - - - - - - - -
+      - - - - - - - - - - - -
+      - - - - - - - - - - - -
+      - - - - - - - - - - - -
+      - - - - - - - - - - - -
+      - - - - - - - - - - - -
+      - - - - - - - - - - - -
+    `);
+    // Tile 11 (12A) is between two safe chains — permanently unplayable.
+    // Tile 107 is a normal playable tile.
+    const tileState: ITileState = { 1: [11, 107] };
+    const actionResult = PlayerActionResult.TurnEnded("1");
+
+    const resultState = TileStateEngine.computeState(
+      gameInstance,
+      actionResult,
+      tileState,
+      boardState,
+      []
+    );
+
+    expect(resultState).toEqual({ 1: [107, 15] });
   });
 
   it("should do nothing if there are no tiles left", () => {
@@ -99,7 +160,11 @@ describe("TileStateEngine", () => {
       actionResult,
       tileState,
       [],
-      []
+      // Player 1 placed tile 5 earlier this turn, so they attempt to draw
+      createTurnLog({
+        action: PlayerActionType.PlaceTile("1", 5),
+        actionResult: PlayerActionResult.TilePlaced("1", 5),
+      })
     );
 
     expect(resultState).toEqual(tileState);
@@ -127,7 +192,17 @@ describe("TileStateEngine", () => {
     };
 
     expect(
-      TileStateEngine.computeState(instance, actionResult, tileState, [], [])
+      TileStateEngine.computeState(
+        instance,
+        actionResult,
+        tileState,
+        [],
+        // Player Justin placed tile 50 earlier this turn
+        createTurnLog({
+          action: PlayerActionType.PlaceTile("2706_Justin", 50),
+          actionResult: PlayerActionResult.TilePlaced("2706_Justin", 50),
+        })
+      )
     ).toEqual(expected);
   });
 });

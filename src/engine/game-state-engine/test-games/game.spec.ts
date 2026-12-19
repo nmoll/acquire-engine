@@ -15,6 +15,8 @@ it("Game Play", () => {
 const gameInstance: IAcquireGameInstance = createGameInstance({
   randomSeed: 1,
   playerIds: ["1", "2", "3", "4"],
+  // Recording made when the default rack size was 5
+  tileRackSize: 5,
 });
 
 const actions: PlayerAction[] = [
